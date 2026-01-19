@@ -1,6 +1,5 @@
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
+import java.util.stream.Collectors;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -23,6 +22,7 @@ public class Main {
         do{
             System.out.printf(msg);
             chon = x.nextInt();
+            x.nextLine();
             switch(chon)
             {
                 case 1 -> {
@@ -52,6 +52,30 @@ public class Main {
                             .filter(u -> u.getTitle().toLowerCase().contains("lập trình"))
                             .toList();
                     listSearch.forEach(Book::output);
+                }
+                case 6 -> {
+                    System.out.print("Nhập số lượng K: ");
+                    int k = x.nextInt();
+                    System.out.print("Nhập giá P: ");
+                    long p = x.nextLong();
+                    x.nextLine();
+                    System.out.println("--- Kết quả (Filter + Limit) ---");
+                    listBook.stream()
+                            .filter(b -> b.getPrice() <= p)
+                            .limit(k)
+                            .forEach(Book::output);
+                }
+
+                case 7 -> {
+                    System.out.print("Nhập các tác giả (ngăn cách bởi dấu phẩy): ");
+                    String input = x.nextLine();
+                    Set<String> authorSet = Arrays.stream(input.split(","))
+                            .map(String::trim) // remove spaces around names
+                            .collect(Collectors.toSet());
+                    System.out.println("Đang tìm sách của: " + authorSet);
+                    listBook.stream()
+                            .filter(b -> authorSet.contains(b.getAuthor()))
+                            .forEach(Book::output);
                 }
             }
         }while (chon != 0);
